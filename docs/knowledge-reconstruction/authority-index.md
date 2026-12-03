@@ -1,7 +1,7 @@
 # Swap / GBrain Knowledge Reconstruction — Authority Index
 
 状态：`PERMANENT CURRENT / KB-CM-V1 ON-DEMAND CONTINUOUS MAINTENANCE`
-更新：`2026-11-12`；Issue #131。
+更新：`2026-12-03`；KB-CM-V1（Issue #131）继续有效。
 
 本仓库只存公开 Authority 和运行规程；Swap 源码、正式双知识仓、Raw Sources、GBrain 索引以及实际检索/独立验收 Evidence 全部只留本地。
 
@@ -19,7 +19,13 @@
 | `tasks/kb-p0-controlled-publication-v1.md` | `SUPPORTING SAFETY AUTHORITY` | 两知识仓安全 ff-only、GBrain Source/Index、消费者隔离、独立发布验收/恢复 |
 | `operations/authority-sync.md` | `CURRENT DELIVERY` | exact SHA 单文件获取，不 clone/fetch/pull 整个 Framework |
 
-## 2. 本轮完成建设转运营
+## 2. 独立接入任务：KC-V1
+
+`tasks/kc-v1-knowledge-consumption.md` 是知识消费接入的 CURRENT Task（仅在本变更合并 main 后有效）。已有存量批次用户报告完成至第七批，第八轮无候选；此回报不证明知识覆盖完整或本机运行验收通过。不再默认发起批次。
+
+用户明确触发 KC-V1 时，从 exact merged main SHA 获取本 index、该任务及其明确列出的 supporting Authority。KC-V1 仅授权项目级本地消费插件及其限定状态/测试/Gap intake；它不授权正式知识变更或发布。日常维护仍走原 KB-CM-V1，不因 KC-V1 而改变其 WRITE_SCOPE 或门禁。两任务按用户实际触发选择，不并行修改正式知识。
+
+## 3. 本轮完成建设转运营
 
 用户明确报告 C4 `publication=PUBLISHED`、`index_subject=BOUND` 且 `next_gate=KB_CONTINUOUS_MAINTENANCE`。这是进入稳定运行的路由依据，不能代替本地 `published-baseline.json`、实际 commit pair/Source Path 或独立 Index Review。
 
@@ -27,16 +33,17 @@
 
 以后每次有真实开发变更或 backlog Gap，使用同一 Authority 的 `CHANGE`：明示 Git old..new / 文件版本对照 / 已有 Gap ID，按需指定 `PREPARE`（默认）或经过明确用户委托的 `PUBLISH`，均仍要求独立 Review 和 P0 Gate。每个运行的独立 Evidence 保留在 `.ai-local/knowledge/reconstruction/maintenance/runs/<RUN_ID>/`，不重新建立远端 Authority。
 
-## 3. 安全和物理边界
+## 4. 安全和物理边界
 
 正式知识：`D:\gbrain-knowledge\swap-kb\`、`D:\gbrain-knowledge\microwave-kb\`；Raw Sources `D:\swap-knowledge-sources\` 只读；治理根 `<SwapRepo>\.ai-local\knowledge\reconstruction\`。SwapRepo 必须是当前已打开且身份能证明的工程，不全盘猜路径。
 
 仅明确的 `CHANGE` 才能在审查批准后进行正式 Knowledge Git ff-only 与受控 GBrain Source 定向同步。不能用 GBrain Sync 的退出码单独宣称 Published，也不能强制 Git、重建索引库或通过本机改权限绕过安全门禁。
 
-本规程不启动定时后台扫描/守护进程、未请求的外部动作，也不修改 Swap 生产代码/源 XML/Raw Sources/Framework Runtime/Learning/Verification。
+KB-CM-V1 与 KC-V1 均不启动定时后台扫描/守护进程、未请求的外部动作，也不修改 Swap 生产代码/源 XML/Raw Sources/Framework Runtime/Learning/Verification。
 
-## 4. 下一操作
+## 5. 下一操作
 
+- 知识消费机制建设：用户明确触发 KC-V1，按其任务限定范围实施与独立验收；
 - 本次首次切换：执行 `ACTIVATE` → `MAINTENANCE_READY`；
 - 有实际来源变化：`CHANGE_REF=<具体已证明 source diff> MODE=PREPARE|PUBLISH`；
 - 没有真实变化：保持 Published Baseline 与 GBrain 消费，不生成空任务；
