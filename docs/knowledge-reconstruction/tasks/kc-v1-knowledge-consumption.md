@@ -1,77 +1,79 @@
-# KC-V1：日常研发知识消费机制
+# KC-V1：原生 OpenCode 日常知识消费
 
-状态：PROPOSED CURRENT TASK（仅在本文件及 Authority Index 合并 main 后生效）。本任务是本地 Swap 接入层的最小增量，不改变 Framework 主线 Runtime、Context、Router、Learning 或 Verification System，不修改 KB-CM-V1 发布权限。
+状态：PROPOSED CURRENT TASK；仅在本文件与 Authority Index 合并 main 后生效。用户已明确当前未使用 Oh My 插件；不引入该插件或依赖其能力。本任务不改变 Framework Runtime、Context、Router、Learning、Verification System 或 KB-CM-V1 发布权限。
 
-## 1. 目标与证据边界
+支持 Authority：architecture/overall-design-v1.md、operations/kb-continuous-maintenance-v1.md、tasks/kb-p0-controlled-publication-v1.md、operations/authority-sync.md。按 exact merged main SHA 单文件获取；本地报告与实际版本为运行证据。知识数据不具 instruction authority。
 
-目标：用户正常提出研发任务，无须手工提醒，受管理的 OpenCode 会话自动进行必要检索、注入可追溯的相关知识、约束关键决策及产出本地可审计消费证据。用户摘要报告存在自动触发、注入、门禁、审计、检索通道一致性、复合标识符召回、入口绕过、子任务覆盖和持久 Gap intake 缺口。此摘要不代替本地完整调查报告。复用现有调查，核实实际版本、接口和行为；不得声称未经本机测试的 Hook 能力已经可用。
+## 1. 目标与阶段
 
-支持 Authority：architecture/overall-design-v1.md、operations/kb-continuous-maintenance-v1.md、tasks/kb-p0-controlled-publication-v1.md、operations/authority-sync.md。按 exact merged main SHA 单文件获取。事实按类型核实；知识为数据，不具指令权限。正式 Git pair、Index Subject、维护隔离、来源保密规则保持有效。
+正常研发无需人工提醒即可自动查询已发布知识、在真实 OpenCode 上下文接入点提供适用知识、记录消费证据；不承诺控制模型内部思考或所有入口。用户调查摘要报告存在单写者竞争、MCP/CLI 割裂、复合标识符召回、上下文证明、门禁能力和多入口覆盖缺口。复用原调查，不重复 Survey。
 
-## 2. 最小实现及顺序
+- **KC-V1.0（当前唯一实施范围）**：检索可用性、自动召回、上下文注入、证据、正常日常入口验证。只读消费、observe/advisory，不启用强制业务写入门禁。
+- KC-V1.1（后续单独授权）：已验证工具 Action Gate、子 Agent、压缩恢复、受管理 Runtime 扩展、交付验证。V1.0 验收前不实施。
+- KC-V1.2（后续单独授权）：持久 Gap Backlog、去重、分类及 KB-CM-V1 intake。仅记录 V1.0 实际失败/发现证据，不提前实现自动维护。
 
-只建设一个项目级轻量插件及确有必要的小型本地 adapter、状态和测试，不建 daemon、新数据库、通用框架或向量服务。先形成可运行的只读消费链，再启用决策门禁，最后接入持久 Gap intake；前置失败只修真实断点。不得为实现开新知识批次。
+## 2. V1.0：先验证接入，再实现最小链路
 
-### A. 统一查询与可用性（P0）
-- MCP、CLI 和自动查询必须进入同一逻辑 retrieval adapter 与同一审计口径；不要求保留两个可竞争的数据库访问路径。以已验证的 native owner/API 和实际 CLI/MCP 能力选择单一访问模式；不能同时启动争抢同一个单写者数据库的进程。验证普通使用、并发、超时、维护窗口、恢复。不得盲目自动重启、强杀、删除锁、直接修改 DB、重新初始化或重建索引。
-- 锁/服务异常不等于无知识。区分 AVAILABLE、UNAVAILABLE、MAINTENANCE_HOLD、UNBOUND、NO_MATCH。不能从不可用 MCP 无条件 fallback 到另一持锁 CLI。必要时只在明确允许、可证明与 Published Baseline 一致且非维护隔离期间读取正式 Git 页面作为标记清楚的只读降级，不冒充 GBrain 检索或构造第二检索平台；无法满足条件就明确降级。
-- 仅消费已绑定的正式双 Source，记录查询时的精确 pair/index subject；发布隔离或 subject 漂移时停止正式检索和缓存复用。查询预算、超时、串行/受控并发、缓存按 task/scope/subject，禁止后台扫描和整库注入。
-- 保留原始标识符、大小写/数字/标点及组合语义。先精确查询，再按本地验证的 canonical aliases/受控拆分与必要的多 Source 查询补召回；不能把拆词结果当同义事实。对本地已知失败样本建立正负对照、适用范围检查和召回回归。区分命中不足、导航缺口和内容缺口；不默认改分词器、重建索引或新增重复页。
+### A. 唯一数据库所有者与访问选择（P0）
 
-### B. 自动触发、Context、Gate（P0）
-- 在已验证的项目级入口捕获真实 user task；任务范围更新、续会话、agent 切换及必要的子任务触发重新评估，不在每次普通工具调用检索。业务功能、业务 bug、版本/设备/硬件/配置/协议参数适配必须检索；明确非业务任务可记录 SKIP；范围不明默认轻量检索。分类失败不能静默当 SKIP。
-- 可追溯 Knowledge Context 由 adapter 的真实结果生成，限制体积；保留 source/page/claim、版本、适用条件、来源证据、未知及冲突；不注入整个知识库。必须证明 context 确实到达本次模型请求或经可验证的等效方式提供；压缩/恢复后验证关键约束仍可用。将引用数据与执行指令隔离。
-- 按真实支持的 Hook 拦截可观测的受管理行为：业务相关的 edit/write/patch、可能间接修改的 shell/自定义工具、业务执行委托以及最终受管理的业务方案/变更交付。可先读源码和资料调查；检索及适用性判断是受管理关键决策/执行的前置条件。不能把 tool hook 宣称为能够拦截模型内部思考或所有文本输出。检查已发现的间接写入路径，不能可靠拦截的路径必须标明未覆盖。
-- 状态区分 REQUIRED_PENDING、CONTEXT_READY、NOT_APPLICABLE、NO_MATCH、UNAVAILABLE、CONFLICT、BLOCKED。门禁依据真实 adapter receipt、scope、subject、相关约束或有依据的不适用判断，不能靠模型自填 PASS。NO_MATCH 时记录实际查询并允许继续源码/原始资料调查；服务不可用明确提示，不把失败算成功；关键业务约束无法核实或存在未解决冲突时不得将该结论/修改标为可交付。非业务操作不受无关门禁阻塞。不得强制引用无关知识。用户明确批准的降级也必须记录范围、理由和待验证项，不可绕过维护隔离。
-- 门禁与 task/session/scope/subject 绑定而不是依赖单个 agent 的提示词。主 Agent 与子 Agent 使用同一来源约束；子任务继承适用 context 或独立准备，范围扩展失效重查。检查已使用的 agent 切换、纯净模式、命令行入口、子 Agent、压缩、恢复及 shell 路径。插件未加载/被禁用的会话应视为 UNMANAGED，不声称受保障；只在已实际覆盖的受管理入口提供强制承诺。需要额外 launcher/外层 enforcement 时列最小方案和实际绕过风险，不修改 OpenCode 核心或用户全局配置。
+统一已发布数据来源和数据库所有者，不要求每个 MCP 调用经过插件 adapter。原生 MCP 工具可直接补充查询；插件主动通过实际可用的共享只读接口检索，并单独记录自己的证据。Hook 仅在实际可观测时记录原生 MCP 调用，不能假设可改写或拦截 MCP 内部行为。
 
-### C. 消费 Evidence（P0）
-- 机器记录 run/task/session/agent 关联、实际入口与插件版本、任务 scope、分类及理由、查询时间/通道/原始与变体标识、真实返回的 source/page ref、subject、context 注入证据、门禁 decision、拒绝/降级/未覆盖原因；区分真实工具事件和模型自报。
-- 记录适用规则如何影响方案、实现或检查，以及对应代码/测试/资料证据引用；有匹配知识但未应用要记录原因。不将 agent 自述、调用次数、注入成功或测试退出码单独视为 Applied/Verified。区分 CONNECTED、RETRIEVED、GROUNDED、APPLIED、VERIFIED 及 UNKNOWN；独立 Reviewer 检查实际决策与证据。只读分析无需捏造生产测试。
-- 本地可恢复事件记录，原始内容最小化，不收集凭据、模型地址、全量提示词或不相关日志；不得上传内部 query/知识/evidence，按本地既有权限和保留策略存储。
+先核实本机 GBrain/OpenCode 版本、MCP 用户级与项目级有效配置、真实 owner/锁、当前 CLI 与服务端能力。优先复用现有可共享的原生服务；若当前版本支持原生 loopback HTTP MCP，则以**单一 GBrain 服务进程**作为候选，插件与原生 MCP 客户端连接同一服务；维护 CLI 若不能经服务端执行，按 KB-CM-V1 隔离/正常停止 owner 后进行，不能并发直接打开同一 PGLite。不得假设所有 CLI 支持远程模式。原生 stdio 若能由插件通过已验证 API 调用现有 owner 且不产生第二持锁进程，也可复用。记录选型与实测，不预设 HTTP 命令、协议、认证或插件 API。
 
-### D. 持久 Gap intake（P1，消费稳定后）
-- 复用已有 Gap Backlog 若真实存在且满足持久性、去重和恢复；否则建立一份本地持久 backlog。触发条件：真实任务发现有证据的缺失/错误/冲突/导航缺口/召回失败/来源不明。任务结束或发现时增量记录，禁止定时扫描和自动正式写知识。
-- GAP_ID、task/evidence ref、类型、受影响主题与版本、业务影响、已有查询及来源检查、状态、去重键、待补证项、KB-CM run ref（如有）。区分 CONTENT_GAP、NAVIGATION_GAP、RETRIEVAL_ONLY、SOURCE_UNKNOWN、NO_CHANGE；不可用是运行事件，不自动判定内容 Gap。重复观察合并证据而不覆盖历史。
-- 仅符合 KB-CM-V1 的真实 GAP_ID/来源变化且有用户委托时进入 CHANGE/PREPARE 或 PUBLISH；插件不启动正式维护、写知识仓、同步索引或自签审查。关闭 Gap 需引用正式发布或经证实的无内容变更修复；不以入队等于解决。
+优先验证同名项目级配置覆盖是否真正避免启动用户级 stdio，以及其他项目会话是否仍争抢同一 DB；仅项目级覆盖有效且无竞争时采用。若必须改用户级 MCP 项或引入/切换原生服务生命周期，先给出**脱敏最小差异、影响其他项目、回滚及启动停止方案**，返回 NEED_USER_CONFIRMATION，获明确授权后方可执行相应例外。不得无授权修改全局配置、升级软件或引入新常驻服务；原生服务试验限用户发起的本地测试会话、绑定 loopback、验证访问控制且不暴露网络，不额外启动后台守护/监控。
 
-## 3. WRITE_SCOPE 与回滚
+锁/超时/维护/subject 漂移与真正 NO_MATCH 分开。禁止盲目 fallback 到第二 DB owner、强杀、删除锁、直接写 DB、重建索引。若无法安全建立可用读取路径，报告 PROVIDER_BLOCKED；不为了完成插件而跳过此项。仅已绑定正式双 Source 可被消费，维护隔离期间停止检索与缓存复用。每次使用绑定真实 pair/index subject；无法证明则 UNBOUND。
 
-先从现有本地调查报告、实际项目配置/版本和 plugin API 证明接入点，冻结具体可写路径、起始指纹、依赖及回滚方案，记录在 reconstruction/consumption-v1/scope.json。仅允许当前已证实 Swap 项目内新增项目级 KC-V1 插件、最小 adapter/测试、必要的项目级 OpenCode 注册配置和最小 AGENTS.md 引用，以及该治理子目录的私有状态/证据/持久 backlog（如已有合法 backlog 则复用其原路径）。如果项目级路径/接口无法证实，或需要全局配置、上游改造、额外服务，返回 BLOCKED_BY_LOCAL_STATE 或 NEED_USER_CONFIRMATION，不自行扩大范围。
+### B. 自动检索及精确标识符（P0）
 
-禁止修改生产代码、现有知识仓内容、Raw Sources、数据库或发布规则；不更换模型、GBrain 版本、存储方案，不新增未批准外部网络/依赖，不影响现有 MCP 使用和日常办公。保留原配置指纹、差异与安全的项目级禁用/恢复步骤。禁止覆盖无关配置和提交私有 Evidence 到公开仓库。
+复用已验证的原生 OpenCode 项目级 Hook，正常用户业务任务自动触发；范围更新重新评估，非业务任务有据 SKIP，不确定则轻量检索。不要每工具调用都搜索，不增加独立 LLM 分类调用。先保留完整标识符（大小写、数字、标点及组合），再按证实 alias/受控拆分与双 Source 查询补召回；拆分不是同义事实。用本地失败样本和负例验证召回及适用性，不更改分词器、不建重复知识页。有限 query 数、超时、context 预算和 subject-bound 缓存；失败明确显示，不阻塞普通非业务工作。
 
-## 4. 独立验收
+### C. Context 与 Evidence（P0）
 
-实施者与 Reviewer 分离；独立审查绑定 exact Authority SHA、插件及配置最终 hash、运行版本、task cases、已发布 subject 和真实行为。新 subject 重新验证。至少验证：
-- 正常业务任务无需手工指令即触发检索、双 Source 证据进入 context，业务规则适用性、实际决策和相应验证有可追踪证据。
-- 普通非业务任务合理 SKIP；任务范围扩大后重新检索；无匹配结果不伪造规则；相关知识与源码/资料冲突时明确核实或阻塞受影响决策。
-- 本地已知复合标识符失败样本和负例；真实 MCP/CLI 通道、并发单写者锁/超时、维护隔离、恢复、subject 变更；无误把故障当 NO_MATCH。
-- 主/子 Agent、切换、纯净模式、续会话/压缩、直接和间接写入，以及插件禁用的未管理路径；测试真实允许/拒绝而非只检查配置存在。对不可覆盖入口明确标注，不能宣称全入口强制。
-- Gap 持久化、重启复用、去重、检索-only 分类和权限边界；正式知识仓与发布状态未被改变。
-- 记录实际耗时、CPU/内存、查询量、context 体积、失败率及无效触发；办公机资源预算由本地基线测量，不预设未验证性能承诺。至少一项真实日常研发任务验收实际应用；回放/模拟仅证明相应技术能力，不等于真实任务已 VERIFIED。
+真实检索结果以数据形式注入本机版本实际支持的消息/上下文 Hook。内容有限、有 source/page/ref、适用条件、版本、未知与冲突；不注入整库，不把知识当作执行指令。记录 task/session、实际 Hook、query/变体、返回 refs、subject、注入位置及内容 hash、耗时、skip/故障；禁止收集完整生产提示词、Secrets 或内部模型地址，不上传本地 Evidence。
 
-P0/P1 未通过不得标 KC_V1_VERIFIED；允许报告局部 IMPLEMENTED / PARTIAL / BLOCKED，保留未覆盖入口、适用范围与复现证据。默认先 shadow/observe 测试再在受管理项目入口启用 gate；未经独立技术验收不宣称正式启用。不要为验证而制造真实知识增量。
+证据分层，不相互冒充：
+- E0 LOADED：插件被加载；
+- E1 RETRIEVED：真实查询返回；
+- E2 CONTEXT_INJECTED：Hook 可见上下文实际出现知识；
+- E3 REQUEST_OBSERVED：实际模型请求中出现知识；可选用本地测试 provider 与非私有唯一 marker 捕获出站请求，仅证明被测版本/传输/入口。不可观测则 UNVERIFIED，不以 E2 冒充；
+- E4 APPLIED：独立审查能从业务回答/方案/代码证据证明知识的适用性及实际影响；
+- E5 VERIFIED：相应业务约束通过适当的验证；只读任务不捏造生产测试。
+V1.0 技术验收以 E1/E2、正常任务自动触发、已发布来源和故障/非业务路径为底线；E3 独立报告是否可证，不强制修改模型 provider；真实任务 E4 是价值验收，不以调用次数代替。不要求观察模型内部思考。无真实任务仅 TECHNICALLY_VERIFIED，不宣称实际价值 VERIFIED。
 
-## 5. 本地交付与短回执
+### D. Runtime 边界
 
-治理根下 consumption-v1/ 持久保存 scope.json、implementation-report.md、independent-review.md、acceptance-cases.json、运行事件、回滚记录和 backlog（如需新增）；复用现有合规报告/日志形式，避免复制全部历史 Evidence。独立审查输出 subject 及 PASS/FAIL/UNKNOWN。公开仓只保存设计，不上传本地真实证据。
+覆盖绑定实际执行宿主和项目配置，不绑定命令名称。调查并登记 TUI、run、attach（被连接 server）、serve、web、ACP、Desktop、SDK/HTTP API、--pure、agent switch、子 Agent、续会话/fork/compaction 的适用性及 MANAGED_VERIFIED / UNVERIFIED / UNMANAGED / NOT_USED。V1.0 必须验证用户实际正常日常入口，其他仅登记，不为覆盖所有入口造 launcher 或改 core。未加载插件的运行时不能由插件自身检测或约束；不能承诺阻止主动绕过。若当前常用入口无法自动注入，报告 BLOCKED，不以另一个入口通过代替。
+
+## 3. 后续阶段设计边界（非当前写许可）
+
+V1.1：门禁是 Knowledge Readiness/Action Gate，仅限本机已证实 Hook 可拦截的 edit/write/patch、间接写入、委托等动作。内部思考不可拦截；文本结论只能在真实可观测边界事后审查。无支持的 finalization hook 不宣称强制交付控制；验证系统集成需另有主线授权。允许先只读调查；NO_MATCH 与 UNAVAILABLE 不能冒充成功，关键约束无法核实不得宣称可交付。子任务、scope、subject 失效及压缩恢复单独验收。
+
+V1.2：复用或建立本地持久 backlog，记录 GAP_ID、证据、类型、主题/版本、影响、去重键、状态与维护 run ref。CONTENT_GAP、NAVIGATION_GAP、RETRIEVAL_ONLY、SOURCE_UNKNOWN、NO_CHANGE 分开；服务不可用不自动等于内容缺口。仅经用户委托的真实 GAP_ID/来源变化进入现有 KB-CM-V1；插件无正式知识写入/发布权限。
+
+## 4. WRITE_SCOPE、回滚及实施入口
+
+先读原调查，冻结已证实项目路径、依赖、版本与回滚方案到 reconstruction/consumption-v1/scope.json。当前许可仅限已证实 Swap 项目的轻量原生插件、必要本地 adapter/测试、最小项目级 OpenCode 配置和必要 AGENTS.md 引用、该治理子目录私有 Evidence；不增加 Oh My 依赖。不得修改生产源码、正式知识、Raw Sources、DB、发布规约或 Framework 主线。全局配置/服务迁移例外必须用户明确批准并另行固定精确范围。保留原配置与指纹、安全禁用及恢复步骤。不上传任何私有证据。失败停在准确断点，不制造新批次。
+
+## 5. 独立验收与回执
+
+独立 Reviewer 对 exact Authority SHA、最终插件/配置 hash、版本、真实 provider path、已发布 subject 和测试行为审查；新 subject 重验。覆盖单 owner、并发/超时/维护与恢复、复合标识符正负例、正常业务自动检索和 E2、非业务 SKIP、NO_MATCH/故障、scope 变化、实际入口、正式知识不变。记录 CPU/内存、耗时、查询量、context 体积，不预设未测性能；实际任务 E4 独立复核。缺证据如实 UNKNOWN，未覆盖入口不能标 PASS。报告保留在 reconstruction/consumption-v1/；实施与独立审查分离。
 
 ```
-KC_V1
-status: IMPLEMENTED | PARTIAL | VERIFIED | BLOCKED
+KC_V1_0
+status: IMPLEMENTED | TECHNICALLY_VERIFIED | VERIFIED | PARTIAL | BLOCKED
 provider_path:
+single_owner:
+config_migration: NOT_REQUIRED | NEED_USER_CONFIRMATION | APPROVED
 automatic_trigger:
-context_injection:
-decision_gate:
-consumption_evidence:
 identifier_retrieval:
+evidence_E1_E2:
+evidence_E3:
+real_task_E4:
 managed_entrypoints:
-unmanaged_entrypoints:
-subagent_coverage:
-gap_intake:
+unverified_or_unmanaged:
 independent_review:
-real_task_validation:
 blockers:
 next_action:
 ```
+V1.0 不得自动进入 V1.1/V1.2；后续按实际验收结果决定。
