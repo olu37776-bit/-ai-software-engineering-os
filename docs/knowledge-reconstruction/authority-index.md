@@ -1,7 +1,7 @@
 # Swap / GBrain Knowledge Reconstruction — Authority Index
 
 状态：`PERMANENT CURRENT / KB-CM-V1 ON-DEMAND CONTINUOUS MAINTENANCE`
-更新：`2026-12-03`；KB-CM-V1（Issue #131）继续有效。
+更新：`2026-12-04`；KB-CM-V1（Issue #131）继续有效。
 
 本仓库只存公开 Authority 和运行规程；Swap 源码、正式双知识仓、Raw Sources、GBrain 索引以及实际检索/独立验收 Evidence 全部只留本地。
 
@@ -23,7 +23,7 @@
 
 `tasks/kc-v1-knowledge-consumption.md` 是知识消费接入的 CURRENT Task（仅在本变更合并 main 后有效）。已有存量批次用户报告完成至第七批，第八轮无候选；此回报不证明知识覆盖完整或本机运行验收通过。不再默认发起批次。
 
-用户明确触发 KC-V1 时，从 exact merged main SHA 获取本 index、该任务及其明确列出的 supporting Authority。KC-V1 仅授权项目级本地消费插件及其限定状态/测试/Gap intake；它不授权正式知识变更或发布。日常维护仍走原 KB-CM-V1，不因 KC-V1 而改变其 WRITE_SCOPE 或门禁。两任务按用户实际触发选择，不并行修改正式知识。
+用户明确触发 KC-V1 时，从 exact merged main SHA 获取本 index、该任务及其明确列出的 supporting Authority。KC-V1 当前只允许 V1.0：原生 OpenCode 自动召回、上下文注入、可用性与分级 Evidence 的最小项目级接入；不依赖 Oh My 插件。V1.1 Action Gate 和 V1.2 持久 Gap intake 需后续单独授权。涉及用户级 MCP 配置或服务生命周期迁移，须先核实项目级覆盖与单一数据库所有者方案，必要时经用户明确批准；不授权正式知识变更或发布。日常维护仍走原 KB-CM-V1，不因 KC-V1 而改变其 WRITE_SCOPE 或门禁。两任务按用户实际触发选择，不并行修改正式知识。
 
 ## 3. 本轮完成建设转运营
 
@@ -39,11 +39,11 @@
 
 仅明确的 `CHANGE` 才能在审查批准后进行正式 Knowledge Git ff-only 与受控 GBrain Source 定向同步。不能用 GBrain Sync 的退出码单独宣称 Published，也不能强制 Git、重建索引库或通过本机改权限绕过安全门禁。
 
-KB-CM-V1 与 KC-V1 均不启动定时后台扫描/守护进程、未请求的外部动作，也不修改 Swap 生产代码/源 XML/Raw Sources/Framework Runtime/Learning/Verification。
+KB-CM-V1 与 KC-V1 均不启动定时后台扫描或未经批准的守护进程、未请求的外部动作，也不修改 Swap 生产代码/源 XML/Raw Sources/Framework Runtime/Learning/Verification。
 
 ## 5. 下一操作
 
-- 知识消费机制建设：用户明确触发 KC-V1，按其任务限定范围实施与独立验收；
+- 知识消费机制建设：用户明确触发 KC-V1.0，按其任务限定范围实施与独立验收；V1.1/V1.2 不自动启动；
 - 本次首次切换：执行 `ACTIVATE` → `MAINTENANCE_READY`；
 - 有实际来源变化：`CHANGE_REF=<具体已证明 source diff> MODE=PREPARE|PUBLISH`；
 - 没有真实变化：保持 Published Baseline 与 GBrain 消费，不生成空任务；
