@@ -1,9 +1,14 @@
 # Swap / GBrain Knowledge Reconstruction — Authority Index
 
 状态：`PERMANENT CURRENT / KB-CM-V1 ON-DEMAND CONTINUOUS MAINTENANCE`
-更新：`2026-11-12`；Issue #131。
+更新：`2026-12-17`。KB-CM-V1 延续 Issue #131，新增显式 `/kc` 试点入口。
 
 本仓库只存公开 Authority 和运行规程；Swap 源码、正式双知识仓、Raw Sources、GBrain 索引以及实际检索/独立验收 Evidence 全部只留本地。
+
+## 0. 按请求选择唯一 CURRENT 入口
+
+- 明确指定 `KC-V1`、`KC-SETUP` 或 `/kc` 时，唯一入口是 [operations/kc-task-capture-v1.md](operations/kc-task-capture-v1.md)。按本次固定 SHA 单文件获取。安装只做本地实现与隔离试跑，实际捕获仅创建人工待审提案。任务经验可来自有证据的纠正、排查或验证，不要求已有代码变更。该提案不属于下文 CHANGE 的知识仓 Candidate，也不能触发正式发布。
+- 其他按需维护请求继续使用下文 KB-CM-V1。下文 ACTIVATE、CHANGE 及对应 WRITE_SCOPE 仅适用于维护流程。两个入口共用既有单文件交付、保密和正式知识保护边界。
 
 ## 1. 常态 CURRENT（长期有效，不再每轮创建批次任务）
 
