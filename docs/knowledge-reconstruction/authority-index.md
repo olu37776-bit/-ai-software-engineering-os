@@ -1,14 +1,22 @@
 # Swap / GBrain Knowledge Reconstruction — Authority Index
 
-状态：`PERMANENT CURRENT / KB-CM-V1 ON-DEMAND CONTINUOUS MAINTENANCE`
-更新：`2026-12-17`。KB-CM-V1 延续 Issue #131，新增显式 `/kc` 试点入口。
+状态　CURRENT · 按 TASK_ID 选入口 · 2026-12-17
 
-本仓库只存公开 Authority 和运行规程；Swap 源码、正式双知识仓、Raw Sources、GBrain 索引以及实际检索/独立验收 Evidence 全部只留本地。
+本仓库只存公开设计和规程。源码、正式双知识仓、任务、日志、知识、评审记录、索引及实际验证证据只留本地。
 
-## 0. 按请求选择唯一 CURRENT 入口
+## 0. 每次只执行一个入口
 
-- 明确指定 `KC-V1`、`KC-SETUP` 或 `/kc` 时，唯一入口是 [operations/kc-task-capture-v1.md](operations/kc-task-capture-v1.md)。按本次固定 SHA 单文件获取。安装只做本地实现与隔离试跑，实际捕获仅创建人工待审提案。任务经验可来自有证据的纠正、排查或验证，不要求已有代码变更。该提案不属于下文 CHANGE 的知识仓 Candidate，也不能触发正式发布。
-- 其他按需维护请求继续使用下文 KB-CM-V1。下文 ACTIVATE、CHANGE 及对应 WRITE_SCOPE 仅适用于维护流程。两个入口共用既有单文件交付、保密和正式知识保护边界。
+先绑定用户指定的、已合入 main 的完整提交号 AUTHORITY_SHA，再按本次任务选择下表一行。文件位置以本索引所在目录为根。旧缓存、文档标题、修改时间、其他行的 CURRENT 字样均不能决定本次路由。
+
+| TASK_ID 或明确请求 | 唯一执行入口 | 目的 |
+| --- | --- | --- |
+| `KC-UPGRADE` 或 `KC-V1.1` | [operations/kc-upgrade-v1.1.md](operations/kc-upgrade-v1.1.md) | 在现有 KC 上补分层、按阶段复用与结果反馈，按入口所列顺序补读设计与基线 |
+| `KC-SETUP` 或 `KC-V1` | [operations/kc-task-capture-v1.md](operations/kc-task-capture-v1.md) | V1 首装或明确复现旧版，禁止覆盖已升级版本 |
+| `ACTIVATE`、`CHANGE` 或 `KB-CM-V1` | [operations/kb-continuous-maintenance-v1.md](operations/kb-continuous-maintenance-v1.md) | 正式知识维护，以下第 1、2、4 节仅适用于此行 |
+
+日常 `/kc` 使用本机已安装并确认的版本，未安装不猜版本。升级时下文维护流程和旧版安装步骤均不执行。旧索引找不到明确任务时先核对请求 SHA 与缓存内容，同一 SHA 重新单文件获取，仍不匹配就报告差异，不回退到 ACTIVATE。交付按 [单文件协议](operations/authority-sync.md)。
+
+[知识学习总体设计](architecture/knowledge-learning-v1.md) 统一规定内容分类、抽象范围、适用边界、消费和反馈。KC 只向人工评审台提议变更，实际经验可以来自已证实的纠正、排查或验证。接受提案不会授予 KC 发布权限。
 
 ## 1. 常态 CURRENT（长期有效，不再每轮创建批次任务）
 
