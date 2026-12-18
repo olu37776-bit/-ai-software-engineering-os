@@ -10,13 +10,13 @@
 
 | TASK_ID 或明确请求 | 唯一执行入口 | 目的 |
 | --- | --- | --- |
-| `KB-PROGRESS` | [operations/kb-progress-v1.md](operations/kb-progress-v1.md) | 按本机证据逐模块执行或续跑，覆盖 KC、正式消费、微波资料试验、任务对照与反馈 |
+| `KB-PROGRESS` | [operations/kb-progress-v1.md](operations/kb-progress-v1.md) | 按业务缺口或产品变化接通相关模块，定位、修正、验证 |
 | `KI-PILOT` | [operations/ki-pilot-v1.md](operations/ki-pilot-v1.md) | 先查已有微波知识、原始资料与工具，再做隔离的产品资料预览。禁止正式导入、送审或发布 |
 | `KC-UPGRADE` 或 `KC-V1.1` | [operations/kc-upgrade-v1.1.md](operations/kc-upgrade-v1.1.md) | 在现有 KC 上补分层、按阶段复用与结果反馈，按入口所列顺序补读设计与基线 |
 | `KC-SETUP` 或 `KC-V1` | [operations/kc-task-capture-v1.md](operations/kc-task-capture-v1.md) | V1 首装或明确复现旧版，禁止覆盖已升级版本 |
 | `ACTIVATE`、`CHANGE` 或 `KB-CM-V1` | [operations/kb-continuous-maintenance-v1.md](operations/kb-continuous-maintenance-v1.md) | 正式知识维护，以下第 1、2、4 节仅适用于此行 |
 
-[全局路线与完成标准](architecture/knowledge-system-roadmap-v1.md) 是 KB-PROGRESS 的设计依据。KB-PROGRESS 是一次执行的唯一入口。它按模块引用 KC、KI 和维护规程的特定步骤，不同时启动多个任务，不自动切换到正式发布。实际进度只存本地。保留原有单项入口。
+[模块与交接规则](architecture/knowledge-system-roadmap-v1.md) 定义职责。[执行规程](operations/kb-progress-v1.md) 决定本次实际工作。KB-PROGRESS 只按需引用单项文档，不串行启动所有入口。保留原 M0–M7 记录，版本和范围匹配时复用。日常查询不运行 KB-PROGRESS。
 
 [微波产品知识设计](architecture/microwave-product-knowledge-v1.md) 用于 KI-PILOT。首次遇到的资料可在隔离环境做证据预览，不得当成已证明的版本变更。KI-PILOT 不启动 KC 安装、维护或发布。第 3 节保密与正式知识保护边界对所有入口有效。
 
@@ -24,7 +24,7 @@
 
 [知识学习总体设计](architecture/knowledge-learning-v1.md) 统一规定内容分类、抽象范围、适用边界、消费和反馈。KC 只向人工评审台提议变更，实际经验可以来自已证实的纠正、排查或验证。接受提案不会授予 KC 发布权限。
 
-## 1. 常态 CURRENT（长期有效，不再每轮创建批次任务）
+## 1. KB-CM-V1 维护入口及历史依据
 
 | Authority 路径 | 状态 | 用途 |
 | --- | --- | --- |
@@ -38,7 +38,7 @@
 | `tasks/kb-p0-controlled-publication-v1.md` | `SUPPORTING SAFETY AUTHORITY` | 两知识仓安全 ff-only、GBrain Source/Index、消费者隔离、独立发布验收/恢复 |
 | `operations/authority-sync.md` | `CURRENT DELIVERY` | exact SHA 单文件获取，不 clone/fetch/pull 整个 Framework |
 
-## 2. 本轮完成建设转运营
+## 2. KB-CM-V1 运营基线
 
 用户明确报告 C4 `publication=PUBLISHED`、`index_subject=BOUND` 且 `next_gate=KB_CONTINUOUS_MAINTENANCE`。这是进入稳定运行的路由依据，不能代替本地 `published-baseline.json`、实际 commit pair/Source Path 或独立 Index Review。
 
@@ -54,7 +54,7 @@
 
 本规程不启动定时后台扫描/守护进程、未请求的外部动作，也不修改 Swap 生产代码/源 XML/Raw Sources/Framework Runtime/Learning/Verification。
 
-## 4. 下一操作
+## 4. KB-CM-V1 下一操作
 
 - 本次首次切换：执行 `ACTIVATE` → `MAINTENANCE_READY`；
 - 有实际来源变化：`CHANGE_REF=<具体已证明 source diff> MODE=PREPARE|PUBLISH`；
