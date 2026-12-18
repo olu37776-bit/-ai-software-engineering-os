@@ -10,10 +10,13 @@
 
 | TASK_ID 或明确请求 | 唯一执行入口 | 目的 |
 | --- | --- | --- |
+| `KB-PROGRESS` | [operations/kb-progress-v1.md](operations/kb-progress-v1.md) | 按本机证据逐模块执行或续跑，覆盖 KC、正式消费、微波资料试验、任务对照与反馈 |
 | `KI-PILOT` | [operations/ki-pilot-v1.md](operations/ki-pilot-v1.md) | 先查已有微波知识、原始资料与工具，再做隔离的产品资料预览。禁止正式导入、送审或发布 |
 | `KC-UPGRADE` 或 `KC-V1.1` | [operations/kc-upgrade-v1.1.md](operations/kc-upgrade-v1.1.md) | 在现有 KC 上补分层、按阶段复用与结果反馈，按入口所列顺序补读设计与基线 |
 | `KC-SETUP` 或 `KC-V1` | [operations/kc-task-capture-v1.md](operations/kc-task-capture-v1.md) | V1 首装或明确复现旧版，禁止覆盖已升级版本 |
 | `ACTIVATE`、`CHANGE` 或 `KB-CM-V1` | [operations/kb-continuous-maintenance-v1.md](operations/kb-continuous-maintenance-v1.md) | 正式知识维护，以下第 1、2、4 节仅适用于此行 |
+
+[全局路线与完成标准](architecture/knowledge-system-roadmap-v1.md) 是 KB-PROGRESS 的设计依据。KB-PROGRESS 是一次执行的唯一入口。它按模块引用 KC、KI 和维护规程的特定步骤，不同时启动多个任务，不自动切换到正式发布。实际进度只存本地。保留原有单项入口。
 
 [微波产品知识设计](architecture/microwave-product-knowledge-v1.md) 用于 KI-PILOT。首次遇到的资料可在隔离环境做证据预览，不得当成已证明的版本变更。KI-PILOT 不启动 KC 安装、维护或发布。第 3 节保密与正式知识保护边界对所有入口有效。
 
