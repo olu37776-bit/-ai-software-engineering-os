@@ -1,6 +1,6 @@
 # Swap / GBrain Knowledge Reconstruction — Authority Index
 
-状态　CURRENT · 按 TASK_ID 选入口 · 2026-12-17
+状态　CURRENT · 按 TASK_ID 选入口 · 2026-12-18
 
 本仓库只存公开设计和规程。源码、正式双知识仓、任务、日志、知识、评审记录、索引及实际验证证据只留本地。
 
@@ -10,9 +10,12 @@
 
 | TASK_ID 或明确请求 | 唯一执行入口 | 目的 |
 | --- | --- | --- |
+| `KI-PILOT` | [operations/ki-pilot-v1.md](operations/ki-pilot-v1.md) | 先查已有微波知识、原始资料与工具，再做隔离的产品资料预览。禁止正式导入、送审或发布 |
 | `KC-UPGRADE` 或 `KC-V1.1` | [operations/kc-upgrade-v1.1.md](operations/kc-upgrade-v1.1.md) | 在现有 KC 上补分层、按阶段复用与结果反馈，按入口所列顺序补读设计与基线 |
 | `KC-SETUP` 或 `KC-V1` | [operations/kc-task-capture-v1.md](operations/kc-task-capture-v1.md) | V1 首装或明确复现旧版，禁止覆盖已升级版本 |
 | `ACTIVATE`、`CHANGE` 或 `KB-CM-V1` | [operations/kb-continuous-maintenance-v1.md](operations/kb-continuous-maintenance-v1.md) | 正式知识维护，以下第 1、2、4 节仅适用于此行 |
+
+[微波产品知识设计](architecture/microwave-product-knowledge-v1.md) 用于 KI-PILOT。首次遇到的资料可在隔离环境做证据预览，不得当成已证明的版本变更。KI-PILOT 不启动 KC 安装、维护或发布。第 3 节保密与正式知识保护边界对所有入口有效。
 
 日常 `/kc` 使用本机已安装并确认的版本，未安装不猜版本。升级时下文维护流程和旧版安装步骤均不执行。旧索引找不到明确任务时先核对请求 SHA 与缓存内容，同一 SHA 重新单文件获取，仍不匹配就报告差异，不回退到 ACTIVATE。交付按 [单文件协议](operations/authority-sync.md)。
 
