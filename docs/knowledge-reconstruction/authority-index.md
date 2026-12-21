@@ -1,6 +1,6 @@
 # Swap / GBrain Knowledge Reconstruction — Authority Index
 
-状态　CURRENT · 按 TASK_ID 选入口 · 2026-12-18
+状态　CURRENT · 按 TASK_ID 选入口 · 2026-12-21
 
 本仓库只存公开设计和规程。源码、正式双知识仓、任务、日志、知识、评审记录、索引及实际验证证据只留本地。
 
@@ -10,7 +10,7 @@
 
 | TASK_ID 或明确请求 | 唯一执行入口 | 目的 |
 | --- | --- | --- |
-| `KB-PROGRESS` | [operations/kb-progress-v1.md](operations/kb-progress-v1.md) | 按业务缺口或产品变化接通相关模块，定位、修正、验证 |
+| `KB-PROGRESS` | [operations/kb-progress-v1.md](operations/kb-progress-v1.md) | 沿现有案例核对发布和同步，补齐反馈、缺口触发与检索验证。按本地证据续跑 |
 | `KI-PILOT` | [operations/ki-pilot-v1.md](operations/ki-pilot-v1.md) | 先查已有微波知识、原始资料与工具，再做隔离的产品资料预览。禁止正式导入、送审或发布 |
 | `KC-UPGRADE` 或 `KC-V1.1` | [operations/kc-upgrade-v1.1.md](operations/kc-upgrade-v1.1.md) | 在现有 KC 上补分层、按阶段复用与结果反馈，按入口所列顺序补读设计与基线 |
 | `KC-SETUP` 或 `KC-V1` | [operations/kc-task-capture-v1.md](operations/kc-task-capture-v1.md) | V1 首装或明确复现旧版，禁止覆盖已升级版本 |
