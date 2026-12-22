@@ -1,6 +1,6 @@
 # Swap / GBrain Knowledge Reconstruction — Authority Index
 
-状态　CURRENT · 按 TASK_ID 选入口 · 2026-12-21
+状态　CURRENT · 按 TASK_ID 选入口 · 2026-12-22
 
 本仓库只存公开设计和规程。源码、正式双知识仓、任务、日志、知识、评审记录、索引及实际验证证据只留本地。
 
@@ -10,13 +10,14 @@
 
 | TASK_ID 或明确请求 | 唯一执行入口 | 目的 |
 | --- | --- | --- |
+| `KB-AUDIT` | [operations/kb-audit-v1.md](operations/kb-audit-v1.md) | 两库独立质量审计。只读盘点、反查事实、盲测和复核旧验收，不做修补或发布 |
 | `KB-PROGRESS` | [operations/kb-progress-v1.md](operations/kb-progress-v1.md) | 沿现有案例核对发布和同步，补齐反馈、缺口触发与检索验证。按本地证据续跑 |
 | `KI-PILOT` | [operations/ki-pilot-v1.md](operations/ki-pilot-v1.md) | 先查已有微波知识、原始资料与工具，再做隔离的产品资料预览。禁止正式导入、送审或发布 |
 | `KC-UPGRADE` 或 `KC-V1.1` | [operations/kc-upgrade-v1.1.md](operations/kc-upgrade-v1.1.md) | 在现有 KC 上补分层、按阶段复用与结果反馈，按入口所列顺序补读设计与基线 |
 | `KC-SETUP` 或 `KC-V1` | [operations/kc-task-capture-v1.md](operations/kc-task-capture-v1.md) | V1 首装或明确复现旧版，禁止覆盖已升级版本 |
 | `ACTIVATE`、`CHANGE` 或 `KB-CM-V1` | [operations/kb-continuous-maintenance-v1.md](operations/kb-continuous-maintenance-v1.md) | 正式知识维护，以下第 1、2、4 节仅适用于此行 |
 
-[模块与交接规则](architecture/knowledge-system-roadmap-v1.md) 定义职责。[执行规程](operations/kb-progress-v1.md) 决定本次实际工作。KB-PROGRESS 只按需引用单项文档，不串行启动所有入口。保留原 M0–M7 记录，版本和范围匹配时复用。日常查询不运行 KB-PROGRESS。
+[模块与交接规则](architecture/knowledge-system-roadmap-v1.md) 定义职责。按所选行执行。KB-AUDIT 单独运行，不自动转入建设或维护。KB-PROGRESS 只按需引用单项文档，不串行启动所有入口。保留原 M0–M7 记录，版本和范围匹配时复用。日常查询不运行 KB-PROGRESS。
 
 [微波产品知识设计](architecture/microwave-product-knowledge-v1.md) 用于 KI-PILOT。首次遇到的资料可在隔离环境做证据预览，不得当成已证明的版本变更。KI-PILOT 不启动 KC 安装、维护或发布。第 3 节保密与正式知识保护边界对所有入口有效。
 
