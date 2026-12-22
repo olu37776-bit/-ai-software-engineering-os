@@ -10,17 +10,16 @@
 
 | TASK_ID 或明确请求 | 唯一执行入口 | 目的 |
 | --- | --- | --- |
+| `KB-AUDIT` | [operations/kb-audit-v1.md](operations/kb-audit-v1.md) | 两库独立质量审计。只读盘点、反查事实、盲测和复核旧验收，不做修补或发布 |
 | `KB-PROGRESS` | [operations/kb-progress-v1.md](operations/kb-progress-v1.md) | 沿现有案例核对发布和同步，补齐反馈、缺口触发与检索验证。按本地证据续跑 |
 | `KI-PILOT` | [operations/ki-pilot-v1.md](operations/ki-pilot-v1.md) | 先查已有微波知识、原始资料与工具，再做隔离的产品资料预览。禁止正式导入、送审或发布 |
 | `KC-UPGRADE` 或 `KC-V1.1` | [operations/kc-upgrade-v1.1.md](operations/kc-upgrade-v1.1.md) | 在现有 KC 上补分层、按阶段复用与结果反馈，按入口所列顺序补读设计与基线 |
 | `KC-SETUP` 或 `KC-V1` | [operations/kc-task-capture-v1.md](operations/kc-task-capture-v1.md) | V1 首装或明确复现旧版，禁止覆盖已升级版本 |
 | `ACTIVATE`、`CHANGE` 或 `KB-CM-V1` | [operations/kb-continuous-maintenance-v1.md](operations/kb-continuous-maintenance-v1.md) | 正式知识维护，以下第 1、2、4 节仅适用于此行 |
 
-[模块与交接规则](architecture/knowledge-system-roadmap-v1.md) 定义职责。[执行规程](operations/kb-progress-v1.md) 决定本次实际工作。KB-PROGRESS 只按需引用单项文档，不串行启动所有入口。保留原 M0–M7 记录，版本和范围匹配时复用。日常查询不运行 KB-PROGRESS。
+[模块与交接规则](architecture/knowledge-system-roadmap-v1.md) 定义职责。按所选行执行。KB-AUDIT 单独运行，不自动转入建设或维护。KB-PROGRESS 只按需引用单项文档，不串行启动所有入口。保留原 M0–M7 记录，版本和范围匹配时复用。日常查询不运行 KB-PROGRESS。
 
-**已有硬件资料但设备、主控或单板能力查不到**　选 `TASK_ID=CHANGE MODE=PREPARE PROFILE=SCC-HW`。按维护规程第 1.1 节先复现用户查询、展示设备和各板类的实际组织、核对同类漏项和历史验收，再按证据决定是否补建。已有资料也能证明内容缺口。该选项不授权发布。
-
-[微波产品知识设计](architecture/microwave-product-knowledge-v1.md) 同时供 SCC-HW 与 KI-PILOT 使用。首次遇到的资料可在隔离环境做证据预览，不得当成已证明的版本变更。KI-PILOT 不启动 KC 安装、维护或发布。第 3 节保密与正式知识保护边界对所有入口有效。
+[微波产品知识设计](architecture/microwave-product-knowledge-v1.md) 用于 KI-PILOT。首次遇到的资料可在隔离环境做证据预览，不得当成已证明的版本变更。KI-PILOT 不启动 KC 安装、维护或发布。第 3 节保密与正式知识保护边界对所有入口有效。
 
 日常 `/kc` 使用本机已安装并确认的版本，未安装不猜版本。升级时下文维护流程和旧版安装步骤均不执行。旧索引找不到明确任务时先核对请求 SHA 与缓存内容，同一 SHA 重新单文件获取，仍不匹配就报告差异，不回退到 ACTIVATE。交付按 [单文件协议](operations/authority-sync.md)。
 
@@ -44,7 +43,7 @@
 
 用户明确报告 C4 `publication=PUBLISHED`、`index_subject=BOUND` 且 `next_gate=KB_CONTINUOUS_MAINTENANCE`。这是进入稳定运行的路由依据，不能代替本地 `published-baseline.json`、实际 commit pair/Source Path 或独立 Index Review。
 
-**现在不再默认创建 C5/C6、全量 Sweep、历史候选和重复验证。** 无真实来源变化、已知缺口或明确的 SCC-HW 缺口调查时，先调用 `ACTIVATE`，只确认 C4 已发布 Pair、GBrain 绑定和本地按需维护入口；不产生新 Candidate、不自动发布。
+**现在不再默认创建 C5/C6、全量 Sweep、历史候选和重复验证。** 无新的源代码/设备资料/MML 真实变化时，先调用 `ACTIVATE`，只确认 C4 已发布 Pair、GBrain 绑定和本地按需维护入口；不产生新 Candidate、不自动发布。
 
 以后每次有真实开发变更或 backlog Gap，使用同一 Authority 的 `CHANGE`：明示 Git old..new / 文件版本对照 / 已有 Gap ID，按需指定 `PREPARE`（默认）或经过明确用户委托的 `PUBLISH`，均仍要求独立 Review 和 P0 Gate。每个运行的独立 Evidence 保留在 `.ai-local/knowledge/reconstruction/maintenance/runs/<RUN_ID>/`，不重新建立远端 Authority。
 
@@ -60,8 +59,7 @@
 
 - 本次首次切换：执行 `ACTIVATE` → `MAINTENANCE_READY`；
 - 有实际来源变化：`CHANGE_REF=<具体已证明 source diff> MODE=PREPARE|PUBLISH`；
-- 用户报告硬件规格查不到：`TASK_ID=CHANGE MODE=PREPARE PROFILE=SCC-HW BOARD_REF=<用户提供的型号>`，可带原始问句，无需事先提供 Gap ID；
-- 无来源变化也无待核实或已证实的缺口：保持 Published Baseline 与 GBrain 消费，不生成空任务；
+- 没有真实变化：保持 Published Baseline 与 GBrain 消费，不生成空任务；
 - 旧发布基线/索引发生漂移：`BLOCKED_BY_LOCAL_STATE`，先恢复事实一致性，不假装产生维护成果。
 
 Agent 按 `operations/authority-sync.md` 从 exact 40-char **merged main SHA** 逐文件获取 index → 本长期规程 → 必要支持 Authority 到现有本地 authority-cache；禁止 clone/fetch/pull/checkout Framework 整仓、下载 ZIP/archive 或上传任何私有 Evidence。
