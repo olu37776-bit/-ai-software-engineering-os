@@ -1,6 +1,6 @@
 # Swap / GBrain Knowledge Reconstruction — Authority Index
 
-状态　CURRENT · 按 TASK_ID 选入口 · 2026-12-22
+状态　CURRENT · 按 TASK_ID 选入口 · 2026-12-28
 
 本仓库只存公开设计和规程。源码、正式双知识仓、任务、日志、知识、评审记录、索引及实际验证证据只留本地。
 
@@ -10,6 +10,7 @@
 
 | TASK_ID 或明确请求 | 唯一执行入口 | 目的 |
 | --- | --- | --- |
+| `KB-V2-PILOT` | [operations/kb-v2-pilot.md](operations/kb-v2-pilot.md) | 按[第二版设计](architecture/knowledge-system-v2.md)回放同一主题的多次摄入，对比真实查询与隔离样张。只写试验目录，不安装、送审、发布或运行 Dream |
 | `KB-AUDIT` | [operations/kb-audit-v1.md](operations/kb-audit-v1.md) | 两库独立质量审计。只读盘点、反查事实、盲测和复核旧验收，不做修补或发布 |
 | `KB-PROGRESS` | [operations/kb-progress-v1.md](operations/kb-progress-v1.md) | 沿现有案例核对发布和同步，补齐反馈、缺口触发与检索验证。按本地证据续跑 |
 | `KI-PILOT` | [operations/ki-pilot-v1.md](operations/ki-pilot-v1.md) | 先查已有微波知识、原始资料与工具，再做隔离的产品资料预览。禁止正式导入、送审或发布 |
@@ -19,7 +20,7 @@
 
 [模块与交接规则](architecture/knowledge-system-roadmap-v1.md) 定义职责。按所选行执行。KB-AUDIT 单独运行，不自动转入建设或维护。KB-PROGRESS 只按需引用单项文档，不串行启动所有入口。保留原 M0–M7 记录，版本和范围匹配时复用。日常查询不运行 KB-PROGRESS。
 
-[微波产品知识设计](architecture/microwave-product-knowledge-v1.md) 用于 KI-PILOT。首次遇到的资料可在隔离环境做证据预览，不得当成已证明的版本变更。KI-PILOT 不启动 KC 安装、维护或发布。第 3 节保密与正式知识保护边界对所有入口有效。
+[微波产品知识设计](architecture/microwave-product-knowledge-v1.md) 用于 KI-PILOT，第二版沿用其证据规则。首次遇到的资料可在隔离环境做证据预览，不得当成已证明的版本变更。KI-PILOT 不启动 KC 安装、维护或发布。第 3 节保密与正式知识保护边界对所有入口有效。
 
 日常 `/kc` 使用本机已安装并确认的版本，未安装不猜版本。升级时下文维护流程和旧版安装步骤均不执行。旧索引找不到明确任务时先核对请求 SHA 与缓存内容，同一 SHA 重新单文件获取，仍不匹配就报告差异，不回退到 ACTIVATE。交付按 [单文件协议](operations/authority-sync.md)。
 
