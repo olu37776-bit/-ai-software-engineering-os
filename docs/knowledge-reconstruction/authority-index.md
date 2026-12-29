@@ -1,6 +1,6 @@
 # Swap / GBrain Knowledge Reconstruction — Authority Index
 
-状态　CURRENT · 按 TASK_ID 选入口 · 2026-12-28
+状态　CURRENT · 按 TASK_ID 选入口 · 2026-12-29
 
 本仓库只存公开设计和规程。源码、正式双知识仓、任务、日志、知识、评审记录、索引及实际验证证据只留本地。
 
@@ -10,7 +10,7 @@
 
 | TASK_ID 或明确请求 | 唯一执行入口 | 目的 |
 | --- | --- | --- |
-| `KB-V2-PILOT` | [operations/kb-v2-pilot.md](operations/kb-v2-pilot.md) | 按[第二版设计](architecture/knowledge-system-v2.md)回放同一主题的多次摄入，对比真实查询与隔离样张。只写试验目录，不安装、送审、发布或运行 Dream |
+| `KB-V2-PILOT` | [operations/kb-v2-pilot.md](operations/kb-v2-pilot.md) | 按[第二版设计](architecture/knowledge-system-v2.md)回放同一主题的多次摄入。已有试验结果用 `PROFILE=RECHECK` 在新目录复测。只写试验目录，不安装、送审、发布或运行 Dream |
 | `KB-AUDIT` | [operations/kb-audit-v1.md](operations/kb-audit-v1.md) | 两库独立质量审计。只读盘点、反查事实、盲测和复核旧验收，不做修补或发布 |
 | `KB-PROGRESS` | [operations/kb-progress-v1.md](operations/kb-progress-v1.md) | 沿现有案例核对发布和同步，补齐反馈、缺口触发与检索验证。按本地证据续跑 |
 | `KI-PILOT` | [operations/ki-pilot-v1.md](operations/ki-pilot-v1.md) | 先查已有微波知识、原始资料与工具，再做隔离的产品资料预览。禁止正式导入、送审或发布 |
